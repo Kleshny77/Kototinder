@@ -53,6 +53,7 @@ Flutter приложение для просмотра котиков и изу�
 - **Код:** без bang-операторов, исключения обрабатываются в UI
 - **Тесты:** unit-тесты на auth (валидация, signUp/signIn, getCurrentUser), widget-тесты на экраны входа и регистрации
 - **CI:** GitHub Actions (flutter analyze, flutter test)
+- **Аналитика (Firebase):** события входа и регистрации (успех/ошибка)
 
 ## Установка и запуск
 
@@ -63,20 +64,11 @@ flutter pub get
 flutter run
 ```
 
-**API-ключ (чтобы породы подгружались на экране котиков):** ключ не храните в коде и не коммитьте в GitHub.
+**API-ключ для котиков (породы на экране свайпов):**
 
-1. Скопируйте пример и добавьте свой ключ:
-   ```bash
-   cp .env.example .env
-   # Откройте .env и вставьте ключ: CAT_API_KEY=ваш_ключ
-   ```
-2. Файл `.env` добавлен в `.gitignore` — он не попадёт в репозиторий.
-3. Запуск с ключом из `.env`:
-   ```bash
-   chmod +x run_with_api_key.sh   # один раз
-   ./run_with_api_key.sh
-   ```
-   Или вручную: `flutter run --dart-define=CAT_API_KEY=ваш_ключ` (ключ в команду не коммитить).
+- Взять ключ: [thecatapi.com](https://thecatapi.com) → Sign up / логин → Dashboard → API Key (бесплатно).
+- Локально: `cp .env.example .env`, вписать в `.env` строку `CAT_API_KEY=ваш_ключ`. Файл `.env` в `.gitignore`, в репозиторий не коммитить.
+- Запуск: `./run_with_api_key.sh` или `flutter run --dart-define=CAT_API_KEY=ваш_ключ`.
 
 ### Сборка APK
 
@@ -138,23 +130,37 @@ lib/
 
 ## Скриншоты
 
-### Онбординг
-(Добавьте скриншоты экранов онбординга в папку `screenshots/`)
+Актуальные скриншоты для сдачи (ДЗ-2): онбординг, вход, регистрация, главный экран, деталь породы, список пород.
 
-### Вход / Регистрация
-(Добавьте скриншоты экранов входа и регистрации)
+### Онбординг (шаги 1–3)
+| Шаг 1 | Шаг 2 | Шаг 3 |
+|-------|-------|-------|
+| ![Онбординг — Свайпай котиков](screenshots/onboard1.png) | ![Онбординг — Детали породы](screenshots/onboard2.png) | ![Онбординг — Список пород](screenshots/onboard3.png) |
 
-### Главный экран
-![Главный экран](screenshots/main.png)
+### Вход и регистрация
+| Вход | Регистрация |
+|------|--------------|
+| ![Экран входа](screenshots/auth.png) | ![Экран регистрации](screenshots/rega.png) |
 
-### Детальная информация
-![Детальная информация](screenshots/card.png)
-
-### Список пород
-![Список пород](screenshots/list.png)
+### Основное приложение
+| Главный экран (свайп) | Деталь породы | Список пород |
+|------------------------|----------------|--------------|
+| ![Главный экран](screenshots/main.png) | ![Детальная информация](screenshots/card.png) | ![Список пород](screenshots/list.png) |
 
 ## Ссылка на APK
 
 [Скачать APK](https://drive.google.com/uc?export=download&id=removed-android-build)
 
 **Локальная сборка:** `flutter build apk --release` → `build/app/outputs/flutter-apk/app-release.apk`
+
+### Аналитика (Firebase)
+
+Логируются события: вход/регистрация (успех и ошибка), логаут, лайки/дизлайки котиков, просмотр породы, завершение онбординга. Настройка: [docs/FIREBASE_SETUP.md](docs/FIREBASE_SETUP.md).
+
+**Где смотреть события:** Firebase Console → проект → Analytics → **DebugView**. Чтобы события попадали в DebugView, нужно включить режим отладки:
+- **iOS (симулятор):** в Xcode при запуске добавь в Arguments: `-FIRAnalyticsDebugEnabled`, или в терминале: `flutter run --dart-define=FIREBASE_ANALYTICS_DEBUG=true` (если поддерживается).
+- **Android:** в терминале выполни  
+  `adb shell setprop debug.firebase.analytics.app com.example.flutter_hw1`  
+  (подставь свой applicationId из `android/app/build.gradle.kts`), затем запусти приложение. После тестов отключи: `adb shell setprop debug.firebase.analytics.app .none.`
+
+В обычном дашборде Analytics данные появляются с задержкой (до 24 часов); для проверки сразу используй DebugView с включённой отладкой.
