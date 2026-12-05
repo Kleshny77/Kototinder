@@ -148,12 +148,6 @@ lib/
 |------------------------|----------------|--------------|
 | ![Главный экран](screenshots/main.png) | ![Детальная информация](screenshots/card.png) | ![Список пород](screenshots/list.png) |
 
-## Ссылка на APK
-
-[Скачать APK](https://drive.google.com/uc?export=download&id=removed-android-build)
-
-**Локальная сборка:** `flutter build apk --release` → `build/app/outputs/flutter-apk/app-release.apk`
-
 ### Аналитика (Firebase)
 
 Логируются события: вход/регистрация (успех и ошибка), логаут, лайки/дизлайки котиков, просмотр породы, завершение онбординга. Настройка: [docs/FIREBASE_SETUP.md](docs/FIREBASE_SETUP.md).

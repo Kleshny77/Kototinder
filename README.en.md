@@ -151,12 +151,6 @@ lib/
 |---|---|---|
 | ![Swipe screen](screenshots/main.png) | ![Breed details](screenshots/card.png) | ![Breed list](screenshots/list.png) |
 
-## APK download
-
-[Download the APK](https://drive.google.com/uc?export=download&id=removed-android-build).
-
-**Local build:** `flutter build apk --release` produces `build/app/outputs/flutter-apk/app-release.apk`.
-
 ### Firebase Analytics
 
 The app records successful and failed sign-in and registration attempts, sign-outs, cat likes and dislikes, breed views, and onboarding completion. See the [Firebase setup guide](docs/FIREBASE_SETUP.md).
