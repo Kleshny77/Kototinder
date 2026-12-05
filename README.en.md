@@ -160,3 +160,7 @@ lib/
 ### Firebase Analytics
 
 The app records successful and failed sign-in and registration attempts, sign-outs, cat likes and dislikes, breed views, and onboarding completion. See the [Firebase setup guide](docs/FIREBASE_SETUP.md).
+
+## Firebase Analytics
+
+Firebase is used for optional analytics. For your own deployment, use your project's client configuration and restrict the API key in Google Cloud to the Firebase services needed by that platform. Keep server keys and service account files outside the repository.
