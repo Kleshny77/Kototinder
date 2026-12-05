@@ -1,5 +1,7 @@
 # Кототиндер Про
 
+**Русский** · [English](README.en.md)
+
 Flutter-приложение для просмотра котиков. Листайте карточки свайпами, ставьте лайки и открывайте справочник пород. Учебный проект по онбордингу, локальной авторизации и Clean Architecture.
 
 ## Описание
@@ -58,8 +60,8 @@ Flutter-приложение для просмотра котиков. Лист�
 ## Установка и запуск
 
 ```bash
-git clone <repository-url>
-cd flutter_hw1
+git clone https://github.com/Kleshny77/Kototinder.git
+cd Kototinder
 cp lib/firebase_options.example.dart lib/firebase_options.dart   # один раз после клона
 flutter pub get
 flutter run
@@ -155,4 +157,3 @@ lib/
 ### Аналитика (Firebase)
 
 Логируются события: вход/регистрация (успех и ошибка), логаут, лайки/дизлайки котиков, просмотр породы, завершение онбординга. Настройка: [docs/FIREBASE_SETUP.md](docs/FIREBASE_SETUP.md).
-
